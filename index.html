@@ -1955,7 +1955,7 @@ function analyze(){
 
 /* ---- 배치 편집 엔진 (직접입력 · 분석 탭 공용) ---- */
 const LAYS=[
- {key:"layout",scope:"#manual",root:"#blocks",edit:"#layedit",def:"#laydef",hint:"#layhint",defs:[["party","파티 선택",1],["equip","설정 변경",0],["panel","캐릭터 패널",0],["gset","일반 설정",0],["rotcard","스킬 배율",0],["cyccard","딜 사이클",1],["mres","계산 결과",1]]},
+ {key:"layout",scope:"#manual",root:"#blocks",edit:"#layedit",def:"#laydef",hint:"#layhint",defs:[["party","파티 선택",0,0],["equip","설정 변경",0,0],["gset","일반 설정",0,1],["panel","캐릭터 패널",0],["rotcard","스킬 배율",0],["cyccard","딜 사이클",1],["mres","계산 결과",1]]},
  {key:"layoutA",scope:"#analyze",root:"#ablocks",edit:"#layeditA",def:"#laydefA",hint:"#layhintA",defs:[["a_sum","요약 · DPS 설정",1],["a_graph","환산 그래프",0,0],["a_cmp","스탯 효율 비교",0,0],["a_boss","보스컷",0,1],["a_edit","보스컷 목록 편집",0,1]],ver:2}
 ];
 LAYS.forEach(c=>{c.name=Object.fromEntries(c.defs.map(x=>[x[0],x[1]]));c.dflt=Object.fromEntries(c.defs.map(x=>[x[0],x[2]]));c.pin=Object.fromEntries(c.defs.map(x=>[x[0],x[3]]))});
