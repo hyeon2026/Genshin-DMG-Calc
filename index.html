@@ -6,7 +6,7 @@
 <title>티바트 환산소</title>
 <script type="text/javascript" nonce="d9937047177b4524af9554af622" src="//local.adguard.org?ts=1796892816915&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAwMTM0NGM5NmFiMjA0NmE2MDAwNjYyNDUzMDM2YmY5ZTA3MzRkODZmY2MzM2NiMzgSCxIHEMP47d7zHhgB%26filename%3Dindex_3_6.html%26opi%3D103135050&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script>
 <script type="text/javascript" nonce="d9937047177b4524af9554af622" src="//local.adguard.org?ts=1796892816915&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;type=user-script"></script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2362c79a'/%3E%3Cstop offset='100%25' stop-color='%232f7560'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 13l4.5 14.5L51 32l-14.5 4.5L32 51l-4.5-14.5L13 32l14.5-4.5z' fill='%23fff'/%3E%3C/svg%3E">
-<script>try{var __t=localStorage.getItem("gscouter.theme");document.documentElement.setAttribute("data-theme",__t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+<script>try{var __t=localStorage.getItem("gscouter.theme");document.documentElement.setAttribute("data-theme",__t||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <style>
 :root{--bg:#eef3ef;--card:#ffffff;--ink:#1f2a24;--mute:#68776e;--line:#d6e0d9;--acc:#3d8b73;--acc2:#e3eee8;--gold:#3d8b73;--gold2:#7fcfa6;--gold-ink:#ffffff;--gold-soft:rgba(61,139,115,.2);--ok:#2e8b57;--bad:#c94a4a;--effb:#8fbfa8;color-scheme:light}
 :root:not([data-theme="light"]),:root[data-theme="dark"]{color-scheme:dark;--bg:#121a17;--card:#1a2420;--ink:#e6efe9;--mute:#9bb0a4;--line:#2b3a33;--acc:#7fcfa6;--acc2:#22302a;--gold:#7fcfa6;--gold2:#a5e0c0;--gold-ink:#121a17;--gold-soft:rgba(127,207,166,.20);--ok:#55C595;--bad:#E56B6F;--effb:#3e7a5f}
@@ -177,6 +177,8 @@ input[type=range]{padding:0;margin-top:6px;accent-color:var(--acc)}
 .hit{grid-template-columns:.7fr 1.3fr .9fr .7fr 1.1fr 1.4fr .8fr auto}
 .stp input{min-width:0;flex:1;padding:7px 2px}
 
+body:not(.isadm) .adm{display:none!important}
+#admbtn{background:none;border:0;color:var(--mute);opacity:.18;font-size:10px;padding:2px 4px;cursor:pointer;margin-left:6px}#admbtn:hover{opacity:.6}body.isadm #admbtn{opacity:.5;color:var(--acc)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:50}
 .modal.on{display:grid}
 .mbox{background:var(--card);border-radius:14px;padding:14px;width:min(760px,94vw);max-height:82vh;overflow:auto}
@@ -213,7 +215,7 @@ input[type=range]{padding:0;margin-top:6px;accent-color:var(--acc)}
 </nav>
 <main>
 <section id="manual" class="on">
-  <div class="layhead"><span class="mute" id="layhint"></span><span style="flex:1"></span><button class="g" id="laydef" type="button" hidden>기본 배치로</button><button class="g" id="layedit" type="button">배치 편집</button></div>
+  <div class="layhead"><span class="mute" id="layhint"></span><span style="flex:1"></span><button class="g" id="laydef" type="button" hidden>기본 배치로</button><button class="g adm" id="layedit" type="button">배치 편집</button></div>
   <div id="blocks">
     <div class="blk" data-blk="gset"><div class="blkbar"></div><div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center"><b>일반 설정</b><button class="g" id="resetg">기본값으로</button></div>
@@ -242,7 +244,7 @@ input[type=range]{padding:0;margin-top:6px;accent-color:var(--acc)}
 </section>
 
 <section id="analyze">
-  <div class="layhead"><span class="mute" id="layhintA"></span><span style="flex:1"></span><button class="g" id="laydefA" type="button" hidden>기본 배치로</button><button class="g" id="layeditA" type="button">배치 편집</button></div>
+  <div class="layhead"><span class="mute" id="layhintA"></span><span style="flex:1"></span><button class="g" id="laydefA" type="button" hidden>기본 배치로</button><button class="g adm" id="layeditA" type="button">배치 편집</button></div>
   <div id="ablocks">
     <div class="blk" data-blk="a_sum"><div class="blkbar"></div>
       <div class="card">
@@ -314,15 +316,16 @@ input[type=range]{padding:0;margin-top:6px;accent-color:var(--acc)}
   <div class="flinks"><a data-fm="privacy">개인정보 처리 안내</a><a data-fm="terms">이용 안내</a><a data-fm="data">데이터 출처</a></div>
   <p class="fsmall">Created by 별 · Special Thanks to 슈나<br>Genshin Impact | Data based on Enka.Network &amp; genshin-db<br>티바트 환산소 is a fan-made tool, not associated with HoYoverse and does not provide any warranty.</p>
   <div class="fdata">
-    <button id="exportjson" type="button">전체 저장값 JSON 내보내기</button>
-    <button id="importjson" type="button">JSON 저장값 불러오기</button>
+    <button class="adm" id="exportjson" type="button">전체 저장값 JSON 내보내기</button>
+    <button class="adm" id="importjson" type="button">JSON 저장값 불러오기</button>
     <input id="importjsonfile" type="file" accept=".json,application/json" hidden>
     <span class="mute" id="bsavestatus" role="status" aria-live="polite">자동 저장 사용 중</span>
   </div>
   <div class="flogo"><i>✦</i><span><span class="brand-accent">티바트</span> 환산소</span></div>
-  <p class="fsmall">Copyright 2026 별 Co. all rights reserved.</p>
+  <p class="fsmall">Copyright 2026 별 Co. all rights reserved.<button id="admbtn" type="button" aria-label="관리자">·</button></p>
 </div></footer>
 <button id="totop" type="button" aria-label="맨 위로"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l5-5 5 5"/></svg>TOP</button>
+<div class="modal" id="admModal"><div class="mbox" style="max-width:320px"><b>관리자 모드</b><form id="admform" style="margin-top:10px;display:flex;gap:8px"><input id="admpw" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호"><button class="g" type="submit">확인</button></form><div class="mute" id="admmsg" style="margin-top:6px;font-size:12px"></div><div style="margin-top:8px;text-align:right"><button class="g" id="admclose" type="button">닫기</button></div></div></div>
 <div class="modal" id="infoModal"><div class="mbox"><div style="display:flex;justify-content:space-between;align-items:center"><b id="infotitle"></b><button class="g" id="infoclose" type="button">닫기</button></div><div id="infobody" style="margin-top:10px;font-size:14px;line-height:1.7"></div></div></div>
 
 <div class="modal" id="picker"><div class="mbox"><div style="display:flex;gap:8px;align-items:center"><b style="white-space:nowrap" id="ptitle">캐릭터 선택</b><input id="pq" placeholder="이름 검색"><button class="g" id="pclose">닫기</button></div><div class="mute" id="pmsg" style="margin-top:6px"></div><div class="cgrid" id="pgrid"></div></div></div>
@@ -785,14 +788,14 @@ function collectFx(m){
   if(m.aset&&m.aset===m.aset2)src.push(["s4","세트 4세트",setText(m.aset,"4pc")]);
   for(let n=1;n<=(m.cons||0);n++)src.push(["c"+n,"별자리 C"+n,consText(m,n)]);
   const L=[];
-  src.forEach(([id,label,t])=>parseFx(t).forEach((f,i)=>{const key=id+":"+i;L.push({id:key,label,s:f.s,bon:f.bon,cond:f.cond,on:m.fx[key]!=null?!!m.fx[key]:!f.cond})}));
+  src.forEach(([id,label,t])=>parseFx(t).forEach((f,i)=>{const key=id+":"+i;L.push({id:key,label,s:f.s,bon:f.bon,cond:f.cond,on:m.fx[key]!=null?!!m.fx[key]:true})}));
   return L;
 }
 const fxName=b=>b.g?`${b.g.map(i=>["일반 공격","스킬","폭발"][i]).join("·")} 피해 +${b.v}%`:`${FXNAME[b.k]} +${b.v}`;
 function fxHTML(m){
   if(DBX.state!=="ready"||!m.ckey)return"";
   const L=collectFx(m);
-  return `<details open style="margin-top:14px"><summary><b>무기·세트·별자리 효과</b> <span class="tip" tabindex="0" data-tip="(체크한 효과만 계산에 반영 · 조건부 효과는 기본 해제)">?</span></summary>
+  return `<details open style="margin-top:14px"><summary><b>무기·세트·별자리 효과</b> <span class="tip" tabindex="0" data-tip="(체크한 효과만 계산에 반영 · 기본은 모두 체크, 해당되지 않는 조건부 효과는 해제하세요)">?</span></summary>
    ${L.length?L.map(f=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-weight:400"><input type="checkbox" data-fx="${esc(f.id)}" ${f.on?"checked":""} style="width:auto;margin-top:3px"><span><span class="pill" style="margin:0">${esc(f.label)}</span> ${esc(f.s)} <b style="color:var(--acc)">→ ${f.bon.map(fxName).join(", ")}</b>${f.cond?' <span class="mute">(조건부)</span>':""}</span></label>`).join(""):'<div class="mute" style="margin-top:6px">무기·4세트·별자리 본문에서 읽을 수 있는 수치 효과가 없습니다.</div>'}</details>`;
 }
 function tlBonus(m,res){
@@ -2056,7 +2059,7 @@ applyLayout();
 document.querySelectorAll("#tabs button[data-t]").forEach(b=>b.addEventListener("click",()=>setTimeout(()=>LAYS.forEach(c=>c.sched&&c.sched()),30)));
 
 /* ---- 다크 모드 / TOP 버튼 / 푸터 안내 ---- */
-const themeNow=()=>{const t=document.documentElement.getAttribute("data-theme");return t||"dark"};
+const themeNow=()=>{const t=document.documentElement.getAttribute("data-theme");return t||"light"};
 function themeLabel(){$("#themebtn").textContent=themeNow()==="dark"?"☀️ 라이트 모드":"🌙 다크 모드"}
 $("#themebtn").addEventListener("click",()=>{const n=themeNow()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("gscouter.theme",n)}catch(_){}themeLabel()});
 themeLabel();
@@ -2069,6 +2072,14 @@ const INFO={
  data:["데이터 출처","<p>캐릭터 진열장 정보: Enka.Network</p><p>스킬 배율·캐릭터·무기 데이터: genshin-db (jsDelivr)</p><p>권장 스펙 기준: 7.2버전 준종결 표 (사용자 제공 자료)</p>"]
 };
 document.querySelectorAll("[data-fm]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const t=INFO[a.dataset.fm];$("#infotitle").textContent=t[0];$("#infobody").innerHTML=t[1];$("#infoModal").classList.add("on")}));
+/* 관리자 모드 (브라우저 안에서만 동작하는 간단한 잠금이며 보안 장치는 아닙니다) */
+const ADM_PW="1111";
+const admSet=on=>{document.body.classList.toggle("isadm",on);try{on?sessionStorage.setItem("gscouter.adm","1"):sessionStorage.removeItem("gscouter.adm")}catch(e){}
+  if(!on)document.body.classList.remove("editlay");$("#admbtn").title=on?"관리자 모드 끄기":""};
+try{if(sessionStorage.getItem("gscouter.adm")==="1")admSet(true)}catch(e){}
+$("#admbtn").onclick=()=>{if(document.body.classList.contains("isadm")){admSet(false);return}$("#admpw").value="";$("#admmsg").textContent="";$("#admModal").classList.add("on");setTimeout(()=>$("#admpw").focus(),30)};
+$("#admclose").onclick=()=>$("#admModal").classList.remove("on");
+$("#admform").onsubmit=e=>{e.preventDefault();if($("#admpw").value===ADM_PW){$("#admModal").classList.remove("on");admSet(true)}else{$("#admmsg").textContent="비밀번호가 맞지 않습니다.";$("#admpw").select()}};
 $("#infoclose").onclick=()=>$("#infoModal").classList.remove("on");
 $("#infoModal").addEventListener("click",e=>{if(e.target.id==="infoModal")$("#infoModal").classList.remove("on")});
 S.manualDpsByGroup=S.manualDpsByGroup||{};
