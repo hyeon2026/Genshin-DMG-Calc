@@ -792,16 +792,36 @@ function weaponText(m){
 function consText(m,n){
   try{const C=window.GenshinDb.constellations&&window.GenshinDb.constellations(m.ckey,dbOpts());const c=C&&C["c"+n];return clean(c&&(c.effect||c.desc)||"")}catch(e){return""}
 }
+function passiveText(m,n){
+  try{const T=window.GenshinDb.talents&&window.GenshinDb.talents(m.ckey,dbOpts());const p=T&&T["passive"+n];return clean(p&&(p.description||p.desc||p.effect)||"")}catch(e){return""}
+}
+const CONV_STAT=[[/원소\s*마스터리/,"em"],[/공격력/,"atk"],[/최대\s*HP|HP/,"hp"],[/방어력/,"def"],[/원소\s*충전\s*효율/,"er"]];
+const CONV_NAME={atk:"공격력",hp:"HP",def:"방어력",em:"원마",er:"충전"};
+/* "원소 마스터리가 공격력의 N%만큼 증가 (최대 M)" 형태의 환산 효과 */
+function parseConv(text){
+  const out=[],t=clean(text);
+  const re=/(원소\s*마스터리|공격력|최대\s*HP|HP|방어력|원소\s*충전\s*효율)(?:이|가|은|는|를|을)?\s*(?:(?:자신의|장착\s*캐릭터의)\s*)?(공격력|최대\s*HP|HP|방어력|원소\s*마스터리)의\s*([\d.]+)\s*%\s*(?:만큼\s*)?(?:증가|상승|추가)/g;let x;
+  while((x=re.exec(t))){
+    const to=(CONV_STAT.find(([r])=>r.test(x[1]))||[])[1],from=(CONV_STAT.find(([r])=>r.test(x[2]))||[])[1];
+    if(!to||!from||to===from)continue;
+    const tail=t.slice(x.index,x.index+x[0].length+120),c=/(?:최대|최고|상한)[^\d]{0,12}([\d.]+)/.exec(tail);
+    out.push({s:t.slice(Math.max(0,x.index-6),x.index+x[0].length+(c?c[0].length+4:0)).trim(),bon:[{k:"conv",to,from,pct:+x[3],cap:c?+c[1]:null}],cond:false});
+  }
+  return out;
+}
 function collectFx(m){
   const src=[];
   if(m.wname)src.push(["w",`무기 R${m.wref}`,weaponText(m)]);
   if(m.aset&&m.aset===m.aset2)src.push(["s4","세트 4세트",setText(m.aset,"4pc")]);
+  {const asc=m.asc==null?ascOf(m.lv):m.asc;
+   if(asc>=1)src.push(["p1","고유 특성 A1",passiveText(m,1)]);
+   if(asc>=4)src.push(["p2","고유 특성 A4",passiveText(m,2)]);}
   for(let n=1;n<=(m.cons||0);n++)src.push(["c"+n,"별자리 C"+n,consText(m,n)]);
   const L=[];
-  src.forEach(([id,label,t])=>parseFx(t).forEach((f,i)=>{const key=id+":"+i;L.push({id:key,label,s:f.s,bon:f.bon,cond:f.cond,on:m.fx[key]!=null?!!m.fx[key]:true})}));
+  src.forEach(([id,label,t])=>[...parseFx(t),...parseConv(t)].forEach((f,i)=>{const key=id+":"+i;L.push({id:key,label,s:f.s,bon:f.bon,cond:f.cond,on:m.fx[key]!=null?!!m.fx[key]:true})}));
   return L;
 }
-const fxName=b=>b.g?`${b.g.map(i=>["일반 공격","스킬","폭발"][i]).join("·")} 피해 +${b.v}%`:`${FXNAME[b.k]} +${b.v}`;
+const fxName=b=>b.k==="conv"?`${CONV_NAME[b.to]} +${CONV_NAME[b.from]}의 ${b.pct}%${b.cap!=null?` (최대 ${b.cap})`:""}`:b.g?`${b.g.map(i=>["일반 공격","스킬","폭발"][i]).join("·")} 피해 +${b.v}%`:`${FXNAME[b.k]} +${b.v}`;
 function fxHTML(m){
   if(DBX.state!=="ready"||!m.ckey)return"";
   const L=collectFx(m);
@@ -815,7 +835,24 @@ function tlBonus(m,res){
     [1,2].forEach(gi=>{const nm=res&&res[GROUPS3[gi][0]]&&res[GROUPS3[gi][0]].name;if((nm&&t.includes(nm))||t.includes(gi===1?"원소 전투 스킬":"원소 폭발"))b[gi]+=v})}
   return b;
 }
-function computePanel(m,opts){
+function applyConv(v,L){L.filter(f=>f.on).forEach(f=>f.bon.forEach(b=>{if(b.k!=="conv")return;let x=(+v[b.from]||0)*b.pct/100;if(b.cap!=null)x=Math.min(x,b.cap);v[b.to]=(+v[b.to]||0)+x}))}
+function computePanel(m,opts){const r=computePanel0(m,opts);if(r.ok)try{applyConv(r.vals,collectFx(m))}catch(e){}return r}
+/* Enka 실측값(fightPropMap)에는 별자리·고유 특성·조건부 효과가 빠져 있으므로 체크된 효과를 그 위에 더합니다 */
+function enkaFxApply(m){
+  if(!m.enkaStats)return;
+  ["hp","atk","def","em","cr","cd","er","dmgb"].forEach(k=>{if(Number.isFinite(+m.enkaStats[k]))m[k]=+m.enkaStats[k]});
+  if(Number.isFinite(+m.enkaStats.baseAtk))m.baseAtk=+m.enkaStats.baseAtk;
+  if(Number.isFinite(+m.enkaStats.baseHp))m.baseHp=+m.enkaStats.baseHp;
+  if(Number.isFinite(+m.enkaStats.baseDef))m.baseDef=+m.enkaStats.baseDef;
+  let L=[];try{L=collectFx(m).filter(f=>f.on&&(/^[cp]/.test(f.id)||f.cond))}catch(e){}
+  const sm={atkp:0,hpp:0,defp:0,em:0,cr:0,cd:0,er:0,dmgb:0};
+  L.forEach(f=>f.bon.forEach(b=>{if(!b.g&&b.k in sm)sm[b.k]+=b.v}));
+  m.atk+=(m.baseAtk||0)*sm.atkp/100;m.hp+=(m.baseHp||0)*sm.hpp/100;m.def+=(m.baseDef||0)*sm.defp/100;
+  ["em","cr","cd","er","dmgb"].forEach(k=>{m[k]+=sm[k]});
+  applyConv(m,L);
+  m._fxAdj=L.length;
+}
+function computePanel0(m,opts){
   if(DBX.state!=="ready")return{ok:false,msg:"게임 데이터를 아직 불러오지 못했습니다."};
   if(!m.ckey)return{ok:false,msg:"캐릭터를 먼저 선택하세요."};
   const G=window.GenshinDb,o=dbOpts();
@@ -1121,11 +1158,7 @@ function rebuild(m){
   m._msg="";Object.assign(m,best.r.vals);m._circ=best.cand;
   // Enka 최종 전투 스탯을 현재 장착 세팅의 기준값으로 사용합니다.
   // genshin-db 재구성에서 누락될 수 있는 캐릭터 패시브(예: 플린스 A4), 무기/세트 효과를 보존합니다.
-  if(m.enkaStats){["hp","atk","def","em","cr","cd","er","dmgb"].forEach(k=>{if(Number.isFinite(+m.enkaStats[k]))m[k]=+m.enkaStats[k]});
-    if(Number.isFinite(+m.enkaStats.baseAtk))m.baseAtk=+m.enkaStats.baseAtk;
-    if(Number.isFinite(+m.enkaStats.baseHp))m.baseHp=+m.enkaStats.baseHp;
-    if(Number.isFinite(+m.enkaStats.baseDef))m.baseDef=+m.enkaStats.baseDef;
-  }
+  enkaFxApply(m);
   // 현재 장착 성유물의 부옵션은 이미 Enka 실측 스탯에 포함되어 있습니다.
   // 따라서 기존 장착 롤을 다시 더하지 않고, 계획 옵션 수에서 장착 롤 수를 뺀 나머지만 배분합니다.
   if(m.alloc==="quick")quickAlloc(m);
@@ -1254,7 +1287,6 @@ function renderEquip(){
 const PANELK=["hp","atk","baseAtk","def","em","cr","cd","dmgb","er","rb"];
 function enkaIdForMember(m){
   const nm=BNORM(m&&(m.name||m.ckey)||"").toLowerCase();
-  if(nm==="플린스"||nm==="flins")return "10000125";
   if(m&&m.enkaId!=null)return String(m.enkaId);
   const c=(DBX.chars||[]).find(x=>x&&x.id!=null&&BNORM(x.name)===BNORM(m&&(m.ckey||m.name)||""));
   return c&&c.id!=null?String(c.id):null;
@@ -1294,14 +1326,14 @@ function renderPanel(){
     const a=m[k]-b,sb=e[k]-m[k];
     if(Math.abs(a)<0.005&&Math.abs(sb)<0.005)return`기본 ${nf(b,u)}`;
     return`기본 ${nf(b,u)} <b style="color:var(--acc)">+ ${nf(a,u)}</b>${Math.abs(sb)>=0.005?` <b style="color:var(--ok,#2a9d6f)">+ 부옵션 ${nf(sb,u)}</b> = ${nf(e[k],u)}${u}`:""}`};
-  const f=(k,t,u)=>{const v=m.enkaStats&&["hp","atk","def","em","cr","cd","er","dmgb"].includes(k)?m.enkaStats[k]:m[k];return`<div class="st"><span>${IC[k]||""} ${t}${bdl(k,u)?`<div class="bd">${bdl(k,u)}</div>`:""}</span><span><input data-k="${k}" type="number" step="any" value="${+(+v).toFixed(2)}">${u}</span></div>`};
+  const f=(k,t,u)=>{const v=m[k];return`<div class="st"><span>${IC[k]||""} ${t}${bdl(k,u)?`<div class="bd">${bdl(k,u)}</div>`:""}</span><span><input data-k="${k}" type="number" step="any" value="${+(+v).toFixed(2)}">${u}</span></div>`};
   $("#panel").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>캐릭터 패널</b><span class="badge ${m.auto?"":"man"}" id="autobadge">${m.enkaStats?"Enka 실측":m.auto?"자동 계산":"사용자 지정"}</span></div>
    <div class="ch" style="margin-top:10px">${iconHTML(m,"avi")}
      <input data-k="name" value="${esc(m.name)}" placeholder="캐릭터 이름" style="font-size:18px;font-weight:700;border:0;background:transparent"></div>
    <div class="pills"><span><b>${lvLabel(m.lv,m.asc)}</b></span><span>C<b>${m.cons}</b></span><span>일반 <b>${m.tl[0]}</b></span><span>스킬 <b>${m.tl[1]}${tlBonus(m,TAL[m.ckey])[1]?"+"+tlBonus(m,TAL[m.ckey])[1]:""}</b></span><span>폭발 <b>${m.tl[2]}${tlBonus(m,TAL[m.ckey])[2]?"+"+tlBonus(m,TAL[m.ckey])[2]:""}</b></span></div>
    ${m.enkaStats?`<div class="mute" style="font-size:11px;margin:4px 0">Enka 실측 연결 · avatarId ${esc(String(m.enkaId||"미확인"))} · fightPropMap[2001] 공격력 ${fmt(m.enkaStats.atk)} · [28] 원마 ${fmt(m.enkaStats.em)}. 이 값은 가져온 JSON의 원본 값입니다.</div>`:"Enka 실측 미연결 · 현재 패널은 환산기 자체 계산값입니다. UID JSON의 캐릭터 ID 매칭을 확인하세요."}
    ${f("hp","HP","")}${f("atk","공격력","")}${f("baseAtk","기본 공격력(캐릭터+무기)","")}${f("def","방어력","")}${f("em","원소마스터리","")}${f("cr","치명타 확률","%")}${f("cd","치명타 피해","%")}${f("dmgb","원소 피해 증가","%")}${f("er","원소 충전 효율","%")}${f("rb","반응 보너스","%")}${f("lbd","달·별 기본 피해 보너스(곱연산)","%")}${f("lrb","달·별 반응 피해 증가(원마와 합산)","%")}${f("lsc","별 초전도 피해 증가(곱연산)","%")}${f("csc","초전도 반응 피해 증가(곱연산)","%")}
-   <div class="mute" id="effnote" style="margin-top:8px">${m.enkaStats?`현재 Enka 실측 → 공격력 ${fmt(m.enkaStats.atk)} · 치확 ${(+m.enkaStats.cr).toFixed(1)}% · 치피 ${(+m.enkaStats.cd).toFixed(1)}% · 원마 ${fmt(m.enkaStats.em)}<br>남은 옵션 배분 후 예상 → 공격력 ${fmt(e.atk)} · 치확 ${e.cr.toFixed(1)}% · 치피 ${e.cd.toFixed(1)}% · 원마 ${fmt(e.em)}`:`부옵션 투자 반영 후 → 공격력 ${fmt(e.atk)} · 치확 ${e.cr.toFixed(1)}% · 치피 ${e.cd.toFixed(1)}% · 원마 ${fmt(e.em)}`}</div><div id="benchbox"></div>
+   <div class="mute" id="effnote" style="margin-top:8px">${m.enkaStats?`현재(Enka 실측${m._fxAdj?" + 체크한 별자리·특성 효과":""}) → 공격력 ${fmt(m.atk)} · 치확 ${(+m.cr).toFixed(1)}% · 치피 ${(+m.cd).toFixed(1)}% · 원마 ${fmt(m.em)}<br>남은 옵션 배분 후 예상 → 공격력 ${fmt(e.atk)} · 치확 ${e.cr.toFixed(1)}% · 치피 ${e.cd.toFixed(1)}% · 원마 ${fmt(e.em)}`:`부옵션 투자 반영 후 → 공격력 ${fmt(e.atk)} · 치확 ${e.cr.toFixed(1)}% · 치피 ${e.cd.toFixed(1)}% · 원마 ${fmt(e.em)}`}</div><div id="benchbox"></div>
    ${m._msg?`<div class="mute" style="color:var(--bad)">${esc(m._msg)}</div>`:""}
    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="g" data-act="pick">캐릭터 선택</button><button class="g" data-act="auto">자동 계산으로</button><button class="g" id="toChars">UID로 불러오기</button><button class="g" data-act="clear">이 슬롯 비우기</button></div>`;
   $("#toChars").onclick=()=>$('[data-t=chars]').click();
@@ -1659,12 +1691,7 @@ function syncEnkaArtsToParty(){
         m.enkaId=c.id;
         if(c.artl&&c.artl.length){m.arts=c.artl;applyArts(m);}
         m.enkaStats=c.enkaStats?{...c.enkaStats}:null;
-        if(m.enkaStats){
-          ["hp","atk","def","em","cr","cd","er","dmgb"].forEach(k=>{if(Number.isFinite(+m.enkaStats[k]))m[k]=+m.enkaStats[k]});
-          if(Number.isFinite(+m.enkaStats.baseAtk))m.baseAtk=+m.enkaStats.baseAtk;
-          if(Number.isFinite(+m.enkaStats.baseHp))m.baseHp=+m.enkaStats.baseHp;
-          if(Number.isFinite(+m.enkaStats.baseDef))m.baseDef=+m.enkaStats.baseDef;
-        }
+        enkaFxApply(m);
         changed=true;
       }
     });
