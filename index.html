@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>티바트 환산소</title>
-<script type="text/javascript" nonce="d9937047177b4524af9554af622" src="//local.adguard.org?ts=1796892816915&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAwMTM0NGM5NmFiMjA0NmE2MDAwNjYyNDUzMDM2YmY5ZTA3MzRkODZmY2MzM2NiMzgSCxIHEMP47d7zHhgB%26filename%3Dindex_3_6.html%26opi%3D103135050&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script>
-<script type="text/javascript" nonce="d9937047177b4524af9554af622" src="//local.adguard.org?ts=1796892816915&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;type=user-script"></script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2362c79a'/%3E%3Cstop offset='100%25' stop-color='%232f7560'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 13l4.5 14.5L51 32l-14.5 4.5L32 51l-4.5-14.5L13 32l14.5-4.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2362c79a'/%3E%3Cstop offset='100%25' stop-color='%232f7560'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 13l4.5 14.5L51 32l-14.5 4.5L32 51l-4.5-14.5L13 32l14.5-4.5z' fill='%23fff'/%3E%3C/svg%3E">
 <script>try{var __t=localStorage.getItem("gscouter.theme");document.documentElement.setAttribute("data-theme",__t||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <style>
 :root{--bg:#eef3ef;--card:#ffffff;--ink:#1f2a24;--mute:#68776e;--line:#d6e0d9;--acc:#3d8b73;--acc2:#e3eee8;--gold:#3d8b73;--gold2:#7fcfa6;--gold-ink:#ffffff;--gold-soft:rgba(61,139,115,.2);--ok:#2e8b57;--bad:#c94a4a;--effb:#8fbfa8;color-scheme:light}
@@ -373,7 +372,7 @@ const SCALE={atk:"공격력",hp:"HP",def:"방어력",em:"원소마스터리"};
 const CONTENT={stygian:"지맥제압전",abyss:"나선비경 12층",theater:"환상극"};
 
 const TM_DEF={n:0.55,c:1.0,e:0.8,eh:1.5,q:2.0,x:0.5,d:0.4};
-const fixM=m=>{const o=Object.assign({cons:0,wname:"",wref:1,wlv:90,wasc:6,aset:"",aset2:"",tl:[10,10,10],baseAtk:0,baseHp:0,baseDef:0,er:100,plan:30,name:"",lv:90,asc:null,hp:0,atk:0,def:0,em:0,cr:5,cd:50,dmgb:0,rb:0,hits:[],ckey:"",wtype:"",elem:"",auto:false,autoRef:true,alloc:"quick",scaleDef:"atk",effExtra:[],fx:{},gb:[0,0,0],lbd:0,lrb:0,xadd:[]},m);
+const fixM=m=>{const o=Object.assign({lsc:0,csc:0,cons:0,wname:"",wref:1,wlv:90,wasc:6,aset:"",aset2:"",tl:[10,10,10],baseAtk:0,baseHp:0,baseDef:0,er:100,plan:30,name:"",lv:90,asc:null,hp:0,atk:0,def:0,em:0,cr:5,cd:50,dmgb:0,rb:0,hits:[],ckey:"",wtype:"",elem:"",auto:false,autoRef:true,alloc:"quick",scaleDef:"atk",effExtra:[],fx:{},gb:[0,0,0],lbd:0,lrb:0,xadd:[]},m);
   o.tm=Object.assign({...TM_DEF},m.tm);
   if(o.asc==null){const l=o.lv;o.asc=l>80?6:l>70?5:l>60?4:l>50?3:l>40?2:l>20?1:0}
   o.rolls=Object.assign(ZR(),m.rolls);o.main=Object.assign({sands:"atkp",goblet:"elem",circlet:"auto"},m.main);
@@ -412,7 +411,10 @@ function travBench(m){
   const e=String(m.elem||""),t=TRAV_EL.find(x=>x[0].test(e));if(!t)return null;
   return BENCH.find(b=>b.n===t[1])||null;
 }
+const FLINS_BENCH={n:"플린스",m:["공격력% / 원마","공격력% / 번개 원소 피해","치확 / 치피"],sub:"치확 / 치피 / 공격력% / 원마 / 원충",s:["하늘 경계가 드러난 밤 4세트"],w:[{w:"피로 물든 성",cr:70,cd:180,st:{atk:2500},er:115,nt:"올인원 준종결표 기준: 치확 70 / 치피 180 / 공격력 2500 / 원충 115%. 원마는 별도 고정 수치 대신 유효 부옵션으로 평가."}]};
 function benchFor(m){
+  const nm=BNORM(m.name||m.ckey);
+  if(nm==="플린스"||nm.toLowerCase()==="flins")return FLINS_BENCH;
   const tb=travBench(m);if(tb)return tb;
   const ks=[m.ckey,m.name].filter(Boolean).map(BNORM);if(!ks.length)return null;
   return BENCH.find(b=>ks.includes(BNORM(b.n)))||BENCH.find(b=>{const n=BNORM(b.n);return n.length>=3&&ks.some(k=>k.length>=3&&(k.includes(n)||n.includes(k)))})||null;
@@ -535,10 +537,10 @@ function hitDetail(m,h,env){
   const crit=S.mode==="max"?1+e.cd/100:1+Math.min(Math.max(e.cr,0),100)/100*(e.cd/100);
   const rate=Math.min(Math.max(h.ratio||0,0),100)/100,rb=e.rb/100,mult=h.mult/100,lvm=lvMult(m.lv),lrb=(m.lrb||0)/100;
   const xa=(m.xadd||[]).reduce((a,x)=>{if(x.g!=="all"&&!(h.src&&String(h.src.g)===String(x.g)))return a;const st=x.st==="fixed"?(+x.fixed||0):(e[x.st]||0);return a+(+x.pct||0)/100*st},0);
-  if(kind==="tr"){const react=1+16*e.em/(e.em+2000)+rb;return{stat:0,mult:R[3],react,dmgb:1,crit:1,df:1,rs,dmg:lvm*R[3]*react*rs*cnt}}
+  if(kind==="tr"){const react=(1+16*e.em/(e.em+2000)+rb)*(h.react==="sc"?1+(m.csc||0)/100:1);return{stat:0,mult:R[3],react,dmgb:1,crit:1,df:1,rs,dmg:lvm*R[3]*react*rs*cnt}}
   if(kind==="lr"){const react=(1+(m.lbd||0)/100)*(1+6*e.em/(e.em+2000)+lrb),share=h.ratio>0?h.ratio/100:1;return{stat:0,mult:R[3],react,dmgb:1,crit,df:1,rs,dmg:lvm*R[3]*react*crit*rs*cnt*share}}
   if(kind==="sd"){const SC=[1,1.45,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.9,1.95,2],hh=Math.max(1,Math.min(12,Math.round(h.ratio||0))),coef=SC[hh-1];
-    const react=(1+(m.lbd||0)/100)*(1+6*e.em/(e.em+2000)+lrb);return{stat,mult,react,dmgb:1,crit,df:1,rs,dmg:(coef*mult*stat+xa)*cnt*react*crit*rs}}
+    const react=(1+(m.lbd||0)/100)*(1+6*e.em/(e.em+2000)+lrb)*(1+(m.lsc||0)/100);return{stat,mult,react,dmgb:1,crit,df:1,rs,dmg:(coef*mult*stat+xa)*cnt*react*crit*rs}}
   if(kind==="ld"){const react=(1+(m.lbd||0)/100)*(1+6*e.em/(e.em+2000)+lrb);return{stat,mult,react,dmgb:1,crit,df:1,rs,dmg:(R[3]*mult*stat+xa)*cnt*react*crit*rs}}
   const dmgb=1+(e.dmgb+((e.gb&&h.src)?(e.gb[h.src.g]||0):0))/100,df=defMult(e.lv,env.elv);
   if(kind==="cat"){const add=lvm*R[3]*(1+5*e.em/(e.em+1200)+rb)*rate;return{stat,mult,react:1,dmgb,crit,df,rs,dmg:(mult*stat+xa+add)*cnt*dmgb*crit*df*rs}}
@@ -760,7 +762,7 @@ function setText(name,key){
 /* ---- 무기 패시브 · 세트 4세트 · 별자리 효과: 본문에서 수치를 찾아 반영 (조건부 효과는 체크해야 반영) ---- */
 const clean=t=>String(t||"").replace(/<[^>]+>/g,"").replace(/[*_#]/g,"").replace(/\\n/g,"\n");
 const FXCOND=/(경우|때|시,|시\s|하면|한 후|이후|동안|적중|명중|발동|중첩|스택|획득|상태|이하|이상|넘으면|처치|받으면|입으면|파티|근처|이내)/;
-const FXNAME={lrb:"달·별 반응 피해%",lbd:"달·별 기본 피해%",atkp:"공격력%",hpp:"HP%",defp:"방어력%",em:"원마",er:"충전%",cr:"치확%",cd:"치피%",dmgb:"피해%"};
+const FXNAME={lsc:"별 초전도 피해%",csc:"초전도 반응 피해%",lrb:"달·별 반응 피해%",lbd:"달·별 기본 피해%",atkp:"공격력%",hpp:"HP%",defp:"방어력%",em:"원마",er:"충전%",cr:"치확%",cd:"치피%",dmgb:"피해%"};
 const FXGRP=[["일반 공격",0],["강공격",0],["낙하 공격",0],["원소 전투 스킬",1],["원소 스킬",1],["원소 폭발",2]];
 const mkRe=(lab,pct)=>new RegExp(lab+"(?:이|가|은|는)?\\s*(?:\\+\\s*([\\d.]+)"+(pct?"\\s*%":"(?!\\s*%)")+"|([\\d.]+)"+(pct?"\\s*%":"(?!\\s*%)")+"\\s*(?:만큼\\s*)?(?:증가|상승|추가))","g");
 const FXSTAT=[[mkRe("공격력",1),"atkp"],[mkRe("HP",1),"hpp"],[mkRe("방어력",1),"defp"],[mkRe("원소\\s*충전\\s*효율",1),"er"],[mkRe("치명타\\s*확률",1),"cr"],[mkRe("치명타\\s*피해",1),"cd"],[mkRe("원소\\s*마스터리",0),"em"],[mkRe("원소\\s*피해\\s*보너스",1),"dmgb"],[mkRe("물리\\s*피해\\s*보너스",1),"dmgb"]];
@@ -769,6 +771,9 @@ function parseFx(text){
   clean(text).split(/(?<=[.。])\s+|\n+/).forEach(sen=>{
     if(!sen.trim()||/받는\s*피해|입는\s*피해|저항/.test(sen))return;
     const bon=[];
+    let sen2=sen;
+    {const re=/별\s*초전도\s*반응(?:으로\s*주는)?\s*피해(?:가|를|는)?\s*(?:\+\s*)?([\d.]+)\s*%(?:\s*(?:만큼\s*)?(?:증가|상승))?/g;let x;while((x=re.exec(sen))){bon.push({k:"lsc",v:+x[1]})}sen2=sen.replace(re," ")}
+    {const re=/초전도\s*반응(?:으로\s*주는)?\s*피해(?:가|를|는)?\s*(?:\+\s*)?([\d.]+)\s*%(?:\s*(?:만큼\s*)?(?:증가|상승))?/g;let x;while((x=re.exec(sen2))){bon.push({k:"csc",v:+x[1]})}}
     {const re=/(?:달|별)[^.\n%]{0,24}?반응\s*(?:기초\s*)?피해(?:량)?(?:가|를|은|는)?\s*(?:\+\s*([\d.]+)|([\d.]+))\s*%/g;let x;while((x=re.exec(sen)))bon.push({k:"lrb",v:+(x[1]||x[2])})}
     FXSTAT.forEach(([re,k])=>{re.lastIndex=0;let x;while((x=re.exec(sen))){const v=+(x[1]||x[2]);if(isFinite(v))bon.push({k,v})}});
     if(!bon.length){
@@ -816,7 +821,7 @@ function computePanel(m,opts){
   const G=window.GenshinDb,o=dbOpts();
   const c=G.characters(m.ckey,o),cs=callStats(c,m.lv,m.asc==null?ascOf(m.lv):m.asc);
   if(!cs)return{ok:false,msg:"캐릭터 스탯을 읽지 못했습니다(데이터 형식 확인 필요)."};
-  const sum={lrb:0,lbd:0,atkp:0,hpp:0,defp:0,em:0,cr:5,cd:50,er:100,dmgb:0,heal:0};
+  const sum={lsc:0,csc:0,lrb:0,lbd:0,atkp:0,hpp:0,defp:0,em:0,cr:5,cd:50,er:100,dmgb:0,heal:0};
   let SRC="e";const sb={};
   const add=(k,v)=>{if(!k||!isFinite(v))return;const kk=(k==="elem"||k==="phys")?"dmgb":k;if(kk in sum){sum[kk]+=v;(sb[kk]=sb[kk]||{c:0,w:0,e:0})[SRC]+=v}};
   const spec=(t,v)=>{const k=statKey(t);if(k&&v!=null)add(k,k==="em"?v:v*100)};
@@ -831,7 +836,7 @@ function computePanel(m,opts){
   const cc=m.main.circlet==="auto"?((opts&&opts.circ)||"cr"):m.main.circlet;
   add(cc,MAINV[cc]);
   const baseAtk=(+cs.attack||0)+wAtk;
-  return{ok:true,circ:cc,vals:{hp:(+cs.hp||0)*(1+sum.hpp/100)+4780,atk:baseAtk*(1+sum.atkp/100)+311,def:(+cs.defense||0)*(1+sum.defp/100),em:sum.em,cr:sum.cr,cd:sum.cd,er:sum.er,dmgb:sum.dmgb,lbd:sum.lbd,lrb:sum.lrb,gb,srcbd:sb,baseAtk,charAtk:+cs.attack||0,wpnAtk:wAtk,baseHp:+cs.hp||0,baseDef:+cs.defense||0}};
+  return{ok:true,circ:cc,vals:{hp:(+cs.hp||0)*(1+sum.hpp/100)+4780,atk:baseAtk*(1+sum.atkp/100)+311,def:(+cs.defense||0)*(1+sum.defp/100),em:sum.em,cr:sum.cr,cd:sum.cd,er:sum.er,dmgb:sum.dmgb,lbd:sum.lbd,lrb:sum.lrb,lsc:sum.lsc,csc:sum.csc,gb,srcbd:sb,baseAtk,charAtk:+cs.attack||0,wpnAtk:wAtk,baseHp:+cs.hp||0,baseDef:+cs.defense||0}};
 }
 /* 빠른 할당: 두 치명타를 목표치(치확 90% / 치피 180%)에 맞춘 뒤 남는 롤을 고르게 나눕니다 */
 const MIN_ROLLS=4,TGT_CR=90,TGT_CD=180,HIGH_CD=200,NEAR_CR=95;
@@ -858,30 +863,32 @@ function effectiveKeys(m){
 const FLATOF={atkp:"atk",hpp:"hp",defp:"def"};
 function validKeys(m){const ks=effectiveKeys(m),o=[...ks];ks.forEach(k=>{if(FLATOF[k])o.push(FLATOF[k])});return o}
 const mainsOf=m=>["hp","atk",m.main.sands,m.main.goblet,m.main.circlet==="auto"?(m._circ||"cr"):m.main.circlet];
-const capOf=(m,k)=>mainsOf(m).filter(x=>x!==k).length*(1+getVU(m).u);
+const capOf=(m,k)=>Math.max(0,mainsOf(m).filter(x=>x!==k).length*(1+getVU(m).u)-((m.arts&&m.arts.length)?(+((m.equippedRolls||{})[k])||0):0));
 function spillCap(m){ // 한 항목이 물리적으로 쌓일 수 있는 최대(5개 × (기본1+강화))를 넘으면 다른 유효 항목으로
   const ks=effectiveKeys(m),R=m.rolls;let over=0;
   Object.keys(R).forEach(k=>{const c=capOf(m,k);if(R[k]>c){over+=R[k]-c;R[k]=c}});
   let g=0;while(over>0&&g++<500){let b=null;ks.forEach(k=>{if(R[k]<capOf(m,k)&&(b==null||R[k]<R[b]))b=k});if(!b)break;R[b]++;over--}
 }
-function fastAllocate(keys,total,baseCR,baseCD){
+function fastAllocate(keys,total,baseCR,baseCD,targetCR=TGT_CR,targetCD=TGT_CD){
   const R={cr:0,cd:0,atkp:0,hpp:0,defp:0,em:0,er:0};let remain=Math.max(0,Math.round(total));
   const hasR=keys.includes("cr"),hasD=keys.includes("cd");
-  const rateCap=hasR?Math.max(0,Math.floor((100-baseCR)/SUBV.cr+1e-9)):0;
-  const add=(k,n,ignoreCap)=>{if(n<=0)return 0;if(k==="cr"&&!ignoreCap)n=Math.min(n,Math.max(0,rateCap-R.cr));n=Math.min(n,remain);if(n<=0)return 0;R[k]+=n;remain-=n;return n};
+  const rateCap=hasR?Math.max(0,Math.floor(((targetCR==null?100:targetCR)-baseCR)/SUBV.cr+1e-9)):0;
+  const damageCap=hasD&&targetCD!=null?Math.max(0,Math.floor((targetCD-baseCD)/SUBV.cd+1e-9)):Infinity;
+  const add=(k,n)=>{if(n<=0)return 0;if(k==="cr")n=Math.min(n,Math.max(0,rateCap-R.cr));if(k==="cd")n=Math.min(n,Math.max(0,damageCap-R.cd));n=Math.min(n,remain);if(n<=0)return 0;R[k]+=n;remain-=n;return n};
   const dist=(ks,c)=>{while(c>0){const before=c;for(let i=0;i<ks.length&&c>0;i++)c-=add(ks[i],1);if(c===before)break}};
   const crNow=()=>baseCR+R.cr*SUBV.cr,cdNow=()=>baseCD+R.cd*SUBV.cd;
-  keys.forEach(k=>{if(remain>0)add(k,Math.max(0,MIN_ROLLS-R[k]),true)});
+  // Enka에서 읽은 현재 착용 스탯을 기준으로 계산하므로 최소 롤 강제 배정은 하지 않습니다.
+  // 특히 현재 치확이 목표를 넘었다면 치확 추가 배정은 0회입니다.
   if(hasR&&hasD){
     const room=Math.max(0,rateCap-R.cr);
-    const needCR=Math.min(Math.max(0,Math.ceil((TGT_CR-crNow())/SUBV.cr-1e-9)),room);
-    const needCD=Math.max(0,Math.ceil((TGT_CD-cdNow())/SUBV.cd-1e-9));
+    const needCR=Math.min(Math.max(0,Math.ceil((targetCR-crNow())/SUBV.cr-1e-9)),room);
+    const needCD=Math.max(0,Math.ceil((targetCD-cdNow())/SUBV.cd-1e-9));
     if(needCR+needCD<=remain){add("cd",needCD);add("cr",needCR)}
     else if(remain>0){
       const Rm=remain;let a=Math.round((cdNow()+SUBV.cd*Rm-2*crNow())/(2*SUBV.cr+SUBV.cd));
       a=Math.min(Math.max(a,0),Math.min(Rm,room));add("cr",a);add("cd",remain);
     }
-  }else if(hasR)add("cr",Math.ceil((TGT_CR-crNow())/SUBV.cr-1e-9));
+  }else if(hasR)add("cr",Math.ceil(((targetCR==null?100:targetCR)-crNow())/SUBV.cr-1e-9));
   else if(hasD)add("cd",Math.ceil((TGT_CD-cdNow())/SUBV.cd-1e-9));
   if(remain>0&&hasD&&cdNow()>HIGH_CD&&hasR&&crNow()>=NEAR_CR){
     const others=keys.filter(k=>k!=="cr"&&k!=="cd"),nO=others.length?Math.floor(remain/3):0;
@@ -896,22 +903,40 @@ function bestAlloc(m){
   const env={elv:S.elv,eres:S.eres},dmg=()=>hits.reduce((a,h)=>a+hitDetail(m,h,env).dmg,0);
   const ks=validKeys(m).filter(k=>k!=="er");
   m.rolls=ZR();
-  for(let i=0;i<m.plan;i++){
+  const budget=remainingPlan(m);
+  for(let i=0;i<budget;i++){
     let best=null,bv=-1;
-    for(const k of ks){if(m.rolls[k]>=capOf(m,k))continue;m.rolls[k]++;const v=dmg();m.rolls[k]--;if(v>bv+1e-9){bv=v;best=k}}
+    for(const k of ks){
+      if(m.rolls[k]>=capOf(m,k))continue;
+      if(k==="cr"&&m.cr+((m.rolls.cr||0)+1)*SUBV.cr>recommendedCritTarget(m)+1e-9)continue;
+      m.rolls[k]++;const v=dmg();m.rolls[k]--;if(v>bv+1e-9){bv=v;best=k}
+    }
     if(best)m.rolls[best]++;
   }
 }
-function quickAlloc(m){const a=fastAllocate(effectiveKeys(m),m.plan,m.cr,m.cd);m.rolls={...ZR(),...a.rolls};spillCap(m)}
+function recommendedCritTarget(m){
+  if(BNORM(m.name||m.ckey)==="플린스")return 70;
+  const b=benchFor(m),bt=b?benchTarget(m,b).t:null;
+  return bt&&bt.cr!=null?bt.cr:TGT_CR;
+}
+function quickAlloc(m){
+  const b=benchFor(m),bt=b?benchTarget(m,b).t:null;
+  // Enka 최종 치확을 기준으로 목표까지 남은 양만 계산합니다.
+  const targetCR=recommendedCritTarget(m),targetCD=bt&&bt.cd!=null?bt.cd:(bt&&bt.cr!=null?null:TGT_CD);
+  const a=fastAllocate(effectiveKeys(m),remainingPlan(m),m.cr,m.cd,targetCR,targetCD);
+  m.rolls={...ZR(),...a.rolls};spillCap(m);
+}
 
 /* ---- 권장 스펙 우선 할당 ---- */
 const BMAP={cr:"cr",cd:"cd",atk:"atkp",hp:"hpp",def:"defp",em:"em",er:"er"};
 function recAlloc(m){
-  if(!benchFor(m)||!m.hits.length){bestAlloc(m);return}
-  const hits=m.hits,env={elv:S.elv,eres:S.eres},dmg=()=>hits.reduce((a,h)=>a+hitDetail(m,h,env).dmg,0);
+  if(!benchFor(m)){bestAlloc(m);return}
+  // 스킬 배율을 아직 입력하지 않은 경우에도 권장 스펙 미달 항목을 먼저 채웁니다.
+  const hits=m.hits.length?m.hits:[{mult:100,count:1,scale:"atk",react:"none",ratio:0}],env={elv:S.elv,eres:S.eres},dmg=()=>hits.reduce((a,h)=>a+hitDetail(m,h,env).dmg,0);
   const ks=validKeys(m).filter(k=>k!=="er");
   m.rolls=ZR();
-  for(let i=0;i<m.plan;i++){
+  const budget=remainingPlan(m);
+  for(let i=0;i<budget;i++){
     const ev=benchEval(m),miss=ev?ev.miss.map(it=>({k:BMAP[it.k],r:it.gap/Math.max(1,it.need||1)})).filter(x=>x.k):[];
     const okm=miss.filter(c=>m.rolls[c.k]<capOf(m,c.k)),cand=okm.length?okm:ks.filter(k=>m.rolls[k]<capOf(m,k)).map(k=>({k,r:0})),d0=dmg();let best=null,bv=-1;
     for(const c of cand){m.rolls[c.k]++;const v=(dmg()-d0)/Math.max(d0,1e-9)+1e-6*c.r;m.rolls[c.k]--;if(v>bv){bv=v;best=c.k}}
@@ -986,7 +1011,10 @@ function parseArts(a){
   });
   return out.filter(Boolean);
 }
-const pieceRolls=pc=>{const r={};pc.subs.forEach(x=>{if(SUBV[x.k])r[x.k]=(r[x.k]||0)+x.v/SUBV[x.k]});return r};
+const pieceRolls=pc=>{const r={};pc.subs.forEach(x=>{if(SUBV[x.k]){const est=estimateArtifactRolls(x.k,x.v);r[x.k]=(r[x.k]||0)+(est?est.n:x.v/SUBV[x.k])}});return r};
+const rollSum=r=>Object.values(r||{}).reduce((a,b)=>a+(+b||0),0);
+const equippedRollCount=m=>{const R=m.equippedRolls||{},K=validKeys(m);return K.reduce((n,k)=>n+(+R[k]||0),0)};
+const remainingPlan=m=>Math.max(0,Math.floor((+m.plan||0)-equippedRollCount(m)+1e-6));
 function applyArts(m){
   const A=m.arts;if(!A||!A.length)return false;
   const by=i=>A.find(x=>x.slot===i);
@@ -998,13 +1026,16 @@ function applyArts(m){
   const cnt={};A.forEach(x=>{if(x.set)cnt[x.set]=(cnt[x.set]||0)+1});
   const ss=Object.entries(cnt).filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]);
   if(ss.length){m.aset=ss[0][0];m.aset2=ss[0][1]>=4?ss[0][0]:(ss[1]?ss[1][0]:"")}
-  const R=ZR();
-  A.forEach(pc=>{const r=pieceRolls(pc);Object.keys(r).forEach(k=>R[k]+=r[k])});
-  Object.keys(R).forEach(k=>R[k]=Math.round(R[k]));
-  m.rolls=R;m.alloc="manual";m.arApplied=true;
-  m.plan=Math.min(45,Math.max(20,Object.values(R).reduce((a,b)=>a+b,0)));m.vl=null;m.vu=null;
+  // 실제 장착 부옵션은 별도 보관합니다. Enka 최종 스탯에 이미 포함되어 있으므로
+  // 시뮬레이터의 추가 강화 롤(m.rolls)에 중복 합산하지 않습니다.
+  const R=ZR();A.forEach(pc=>{const r=pieceRolls(pc);Object.keys(r).forEach(k=>R[k]+=r[k])});
+  m.equippedRolls=R;
+  m.rolls=ZR();
+  m.alloc="manual";m.arApplied=true;
+  if(!m.plan||m.plan<1)m.plan=30;
   return true;
 }
+
 function judgePieces(m,ci){
   const vk=new Set(validKeys(m)),T=Math.max(1,m.plan/5),P0=JSON.parse(JSON.stringify(S.party));
   const base=m.arApplied?totalFor(P0):0,K=["cr","cd","atkp","hpp","defp","em","er","atk","hp","def"];
@@ -1031,21 +1062,52 @@ function judgePieces(m,ci){
   });
 }
 const TIERN=["불합격","보통","합격","종결급"];
-function judgeHTML(m,ci){
-  if(!m.arts||!m.arts.length)return`<div class="mute" style="margin-top:8px;line-height:1.6">이 캐릭터의 성유물 정보가 없습니다.<br>UID로 불러오기 → 캐릭터 목록에서 파티 슬롯에 넣으면 보유 성유물이 함께 저장됩니다.</div>`;
-  const rows=judgePieces(m,ci),applied=!!m.arApplied;
-  const ranked=rows.map((x,i)=>({i,x})).filter(o=>o.x.gain!=null||!o.x.mainOK).sort((a,b)=>(a.x.mainOK===b.x.mainOK?(b.x.gain||0)-(a.x.gain||0):a.x.mainOK?1:-1));
-  const top=ranked[0];
-  let head;
-  if(!applied)head=`<div class="mute" style="font-size:12px;margin:8px 0">교체 효과 계산을 하려면 보유 성유물을 먼저 반영해야 합니다.</div><button type="button" class="g" data-ap="${ci}">보유 성유물 적용</button>`;
-  else if(top&&(top.x.tier<2||!top.x.mainOK))head=`<div class="jtop">교체 추천 1순위 <b>${PNAMES[top.x.pc.slot]}</b>${!top.x.mainOK?" (주옵션이 맞지 않음)":""}${top.x.gain!=null?` · 합격급으로 바꾸면 딜 약 <b>+${(top.x.gain*100).toFixed(1)}%</b>`:""}</div>`;
-  else head=`<div class="jtop ok">모든 성유물이 합격 이상입니다. 이후 스펙업은 ${top&&top.x.gain!=null?`<b>${PNAMES[top.x.pc.slot]}</b>를 더 좋은 옵션으로 교체할 때 약 +${(top.x.gain*100).toFixed(1)}%`:"강화 효율 탭을 참고하세요"}.</div>`;
-  const PCTK=new Set(["cr","cd","atkp","hpp","defp","er"]),fv=(k,v)=>PCTK.has(k)?(+v).toFixed(1)+"%":Math.round(v);
-  const vk=new Set(validKeys(m));
-  return head+`<div class="jl">`+rows.map(x=>{const pc=x.pc,mn=({hp:"HP",atk:"공격력"})[pc.main.k]||MAINL[pc.main.k]||pc.main.k||"-";
-    const rk=ranked.findIndex(o=>o.x===x);
-    return`<div class="jr"><b class="js">${PNAMES[pc.slot]}</b><div class="jm"><div>${esc(pc.set||"-")} · <span class="${x.mainOK?"":"bad"}">${esc(mn)} ${fv(pc.main.k,pc.main.v)}${x.mainOK?"":" ✗"}</span>${pc.lv<20?` <span class="mute">+${pc.lv}</span>`:""}</div><div class="jc">${pc.subs.map(s=>`<i class="${vk.has(s.k)?"v":""}">${SHORT[s.k]||s.k} ${fv(s.k,s.v)}</i>`).join("")}</div></div><div class="jv"><span class="vd t${x.tier}">${TIERN[x.tier]}</span><small>유효 ${x.valid.toFixed(1)} / 기준 ${x.T.toFixed(0)}</small>${x.gain!=null?`<small class="g">교체 시 +${(x.gain*100).toFixed(1)}%${rk===0&&(x.tier<2||!x.mainOK)?" ★":""}</small>`:(applied?`<small>교체 불필요</small>`:"")}</div></div>`}).join("")+`</div><div class="mute" style="font-size:11px;margin-top:6px;line-height:1.5">판정: 유효 옵션 횟수(값 ÷ 평균 1회 값, 깡공격력/깡HP/깡방어력은 %옵션 대비 효율만큼 환산)가 기준(성유물당 ${rows[0].T.toFixed(0)}옵션) 이상이면 합격, +2 이상이면 종결급, 1.5 이상 부족하면 불합격입니다. 교체 효과는 그 성유물을 기준 횟수만큼 가장 효율 좋은 유효 옵션으로 채운 성유물로 바꿨을 때의 파티 딜 증가 추정치입니다.</div>`+(applied?`<div style="margin-top:8px"><button type="button" class="g" data-ap="${ci}">보유 성유물 다시 적용</button></div>`:"");
+const ART_ROLLS={cr:[2.7,3.1,3.5,3.9],cd:[5.4,6.2,7.0,7.8],atkp:[4.1,4.7,5.3,5.8],hpp:[4.1,4.7,5.3,5.8],defp:[4.7,5.3,5.8,6.6],em:[16,19,21,23],er:[4.5,5.2,5.8,6.5],atk:[14,16,18,19],hp:[209,239,269,299],def:[16,19,21,23]};
+function estimateArtifactRolls(k,v){
+  const a=ART_ROLLS[k];if(!a||!v)return null;
+  let best={n:0,err:Math.abs(v)};
+  for(let n=1;n<=6;n++){
+    let dp=new Map([[0,[]]]);
+    for(let i=0;i<n;i++){const nd=new Map();for(const [sum,arr] of dp)for(const x of a){const z=+(sum+x).toFixed(1);if(!nd.has(z))nd.set(z,[...arr,x])}dp=nd}
+    for(const [sum,arr] of dp){const err=Math.abs(sum-v);if(err<best.err-0.05){best={n,err,arr,sum}}}
+  }
+  return best.n?best:null;
 }
+function artifactPieceScore(pc,keys){
+  let score=0,valid=0;const lines=[];
+  (pc.subs||[]).forEach(x=>{const est=estimateArtifactRolls(x.k,x.v),isValid=keys.includes(x.k);if(isValid){valid++;score+=est?est.n:x.v/(SUBV[x.k]||1)}lines.push({ ...x,est,isValid })});
+  return{score,valid,lines};
+}
+function judgeHTML(m,ci){
+  const A=(m.arts||[]).slice().sort((a,b)=>a.slot-b.slot);
+  if(!A.length)return`<div class="mute" style="margin-top:8px;line-height:1.6">현재 착용 중인 성유물 데이터가 없습니다. Enka JSON을 다시 불러와 주세요.</div>`;
+  const b=benchFor(m),T=b?{...benchTarget(m,b).t}:null,e=m.enkaStats||eff(m);
+  const flins=BNORM(m.name||m.ckey)==="플린스";
+  const set4Count=A.filter(x=>String(x.setId)==="15043"||/경계가 드러난 밤|하늘 경계|경계 4세트/.test(x.set||"")).length;
+  const hasOtherNod=(S.party||[]).some(x=>x&&x!==m&&/이네파|아이노|콜롬비나|일루가/.test(String(x.name||x.ckey||"")));
+  const flinsSetCritBonus=flins&&set4Count>=4?(hasOtherNod?30:15):0;
+  const keys=[...new Set([...effectiveKeys(m),...(b&&/원충/.test(b.sub||"")?["er"]:[]),...(b&&/원마/.test(b.sub||"")?["em"]:[])])];
+  if(T&&T.cr!=null&&(+e.cr||0)>T.cr+0.05){const ix=keys.indexOf("cr");if(ix>=0)keys.splice(ix,1)}
+  const rows=A.map(pc=>({pc,...artifactPieceScore(pc,keys)}));
+  const label=k=>({hp:"HP",atk:"공격력",hpp:"HP%",atkp:"공격력%",defp:"방어력%",def:"방어력",cr:"치확",cd:"치피",em:"원마",er:"원충",elem:"원소 피해",phys:"물리 피해"}[k]||MAINL[k]||k);
+  const pct=new Set(["hpp","atkp","defp","cr","cd","er","elem","phys"]),value=(k,v)=>pct.has(k?String(k):"")?`${(+v).toFixed(1)}%`:Number.isInteger(+v)?String(+v):(+v).toFixed(1);
+  const setCount={};A.forEach(x=>{if(x.set)setCount[x.set]=(setCount[x.set]||0)+1});
+  const setLine=Object.entries(setCount).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`${n} ${c}개`).join(" · ");
+  const statTargets=T?[["atk","공격력",T.st&&T.st.atk],["cr","치확",T.cr],["cd","치피",T.cd],["er","원충",T.er],["em","원마",T.st&&T.st.em]].filter(x=>x[2]!=null):[];
+  const gaps=statTargets.map(([k,n,t])=>({k,n,t,have:+e[k]||0,gap:Math.max(0,t-(+e[k]||0)),excess:Math.max(0,(+e[k]||0)-t)}));
+  const missing=gaps.filter(x=>x.gap>0.05),excess=gaps.filter(x=>x.excess>0.05);
+  const weak=rows.slice().sort((a,b)=>a.score-b.score)[0];
+  const summary=T?`<div class="notice" style="margin-top:8px"><b>권장 스펙 비교 · ${esc(m.wname||"현재 무기")}</b><div class="gauges" style="margin-top:6px">${gaps.map(x=>{const ratio=x.have/Math.max(1,x.t);return`<div class="gg"><div class="ggh"><b>${x.n}</b><span>${value(x.k,x.have)} / ${value(x.k,x.t)} · <b style="color:${x.gap>0.05?"var(--c1)":x.excess>0.05&&x.k==="cr"?"var(--c1)":"var(--c2)"}">${x.gap>0.05?`부족 ${value(x.k,x.gap)}`:x.excess>0.05&&x.k==="cr"?`초과 ${value(x.k,x.excess)}`:"달성"}</b></span></div><div class="ggt"><i style="width:${Math.min(100,ratio*100).toFixed(1)}%;background:${x.gap>0.05?"var(--c1)":"var(--c2)"}"></i></div></div>`}).join("")}</div></div>`:`<div class="mute">이 캐릭터/무기의 권장 스펙 기준이 등록되어 있지 않습니다.</div>`;
+  const advice=missing.length?`<div class="jtop">우선 보완할 스탯: <b>${missing.sort((a,b)=>b.gap-a.gap).map(x=>`${x.n} ${value(x.k,x.gap)} 부족`).join(" · ")}</b>. 아래 부위 중 해당 부옵션이 가장 적은 성유물부터 교체 후보로 보세요.</div>`:`<div class="jtop ok">현재 권장 스펙을 모두 달성했습니다. 성유물을 추가 강화할 필요는 없고, 더 높은 점수를 원할 때만 가장 낮은 유효 옵션 부위를 교체 후보로 보세요.</div>`;
+  const cards=rows.map(({pc,score,valid,lines})=>{
+    const main=pc.main||{},isMainOk=pc.slot<2||pc.slot===2?true:pc.slot===3?main.k!=="phys"&&main.k!=="elem":true;
+    const subs=lines.map(x=>{const est=x.est?`<small>약 ${x.est.n}회 롤 · ${x.est.err<0.06?"실제 롤 조합 일치":"수치 근사"}</small>`:"";return`<span class="pill" style="margin:2px 3px 2px 0;${x.isValid?"border:1px solid var(--acc)":"opacity:.7"}">${esc(label(x.k))} ${value(x.k,x.v)}${x.isValid?" ★":""}${est}</span>`}).join("");
+    return`<div class="jr" style="align-items:flex-start"><b class="js">${PNAMES[pc.slot]}</b><div class="jm"><div><b>${esc(pc.set||"세트명 확인 불가")}</b> · ${esc(label(main.k))} ${value(main.k,main.v)} · +${pc.lv||0}</div><div class="jc" style="margin-top:5px">${subs||'<span class="mute">부옵션 없음</span>'}</div></div><div class="jv"><span class="vd t${valid>=3?2:valid>=2?1:0}">유효 ${valid}/4줄</span><small>유효 롤 약 ${score.toFixed(1)}</small>${pc.lv>=20?'<small>최대 강화</small>':`<small>남은 강화 ${20-(pc.lv||0)}레벨</small>`}</div></div>`;
+  }).join("");
+  const weakAdvice=weak?`${PNAMES[weak.pc.slot]}이 현재 착용품 중 유효 부옵션 추정치가 가장 낮습니다. ${weak.pc.lv>=20?"이미 +20이므로 추가 강화는 불가능합니다. 이 부위를 같은 주옵션의 더 좋은 성유물로 교체하는 것이 다음 단계입니다.":`+${weak.pc.lv} 상태이므로 남은 강화 기회를 먼저 확인하세요.`}`:"";
+  return`<div style="margin-top:8px"><b>현재 착용 성유물 분석</b><div class="mute" style="font-size:12px;margin:4px 0">${esc(setLine||"세트 정보 없음")} · Enka 장착 데이터 기준</div>${summary}${flinsSetCritBonus?`<div class="mute" style="font-size:11px;margin:4px 0">권장 치확 70%는 화면에 표시되는 현재 치확과 그대로 비교합니다. 세트의 조건부 치확 보너스를 임의로 차감하지 않습니다. ${hasOtherNod?"파티 내 다른 노드크라이 캐릭터가 있어 승휘 달빛 기준입니다.":"파티 내 다른 노드크라이 캐릭터가 없어 초승빛 기준입니다."}</div>`:""}${advice}${excess.some(x=>x.k==="cr")?`<div class="jtop">치확 부옵션은 더 올리지 마세요. 현재 착용 치확이 세트 보정 목표보다 ${value("cr",excess.find(x=>x.k==="cr").excess)} 높으므로, 교체 시 치확을 줄이고 치피·공격력%·원충이 붙은 성유물을 우선하세요.</div>`:""}<div class="jl">${cards}</div><div class="notice" style="margin-top:8px"><b>교체·강화 우선순위</b><div style="margin-top:4px">${esc(weakAdvice)}</div>${missing.length?`<div style="margin-top:4px">부족 스탯이 있는 경우: ${missing.map(x=>`${x.n} ${value(x.k,x.gap)} 부족`).join(" · ")} — 해당 옵션이 없는 부위부터 같은 세트/주옵션을 유지하면서 교체하세요.</div>`:"현재 기준에서는 공격력·치명타·원충 목표를 위해 성유물을 바꿀 필요가 없습니다."}</div><div class="mute" style="font-size:11px;margin-top:6px;line-height:1.5">각 부위의 부옵션 롤 수는 Enka가 제공한 실제 부옵션 수치를 5성 성유물 롤 구간과 대조한 추정치입니다. 정확한 강화 순서를 단정하지 않으며, +20 성유물은 더 강화할 수 없으므로 교체 판단에 사용합니다. Enka 최종 스탯에는 캐릭터 패시브와 현재 표시되는 효과가 포함됩니다.</div></div>`;
+}
+
 /* 패널 전체 재계산: 왕관(치확/치피)을 각각 시험해 (1+치확×치피)가 더 큰 쪽을 고릅니다 */
 function rebuild(m){
   const keys=effectiveKeys(m),cands=m.main.circlet==="auto"?["cr","cd"]:[m.main.circlet];
@@ -1053,12 +1115,20 @@ function rebuild(m){
   for(const cand of cands){
     const r=computePanel(m,{circ:cand});
     if(!r.ok){m._msg=r.msg;return false}
-    const rolls=m.alloc==="quick"?{...ZR(),...fastAllocate(keys,m.plan,r.vals.cr,r.vals.cd).rolls}:m.rolls;
-    const cr=Math.min(100,Math.max(0,r.vals.cr+rolls.cr*SUBV.cr)),cd=r.vals.cd+rolls.cd*SUBV.cd,score=1+cr/100*cd/100;
-    if(!best||score>best.score+1e-9)best={cand,r,rolls,score};
+    const cr=Math.min(100,Math.max(0,r.vals.cr)),cd=r.vals.cd,score=1+cr/100*cd/100;
+    if(!best||score>best.score+1e-9)best={cand,r,score};
   }
   m._msg="";Object.assign(m,best.r.vals);m._circ=best.cand;
-  if(m.alloc==="quick"){m.rolls={...best.rolls};spillCap(m)}
+  // Enka 최종 전투 스탯을 현재 장착 세팅의 기준값으로 사용합니다.
+  // genshin-db 재구성에서 누락될 수 있는 캐릭터 패시브(예: 플린스 A4), 무기/세트 효과를 보존합니다.
+  if(m.enkaStats){["hp","atk","def","em","cr","cd","er","dmgb"].forEach(k=>{if(Number.isFinite(+m.enkaStats[k]))m[k]=+m.enkaStats[k]});
+    if(Number.isFinite(+m.enkaStats.baseAtk))m.baseAtk=+m.enkaStats.baseAtk;
+    if(Number.isFinite(+m.enkaStats.baseHp))m.baseHp=+m.enkaStats.baseHp;
+    if(Number.isFinite(+m.enkaStats.baseDef))m.baseDef=+m.enkaStats.baseDef;
+  }
+  // 현재 장착 성유물의 부옵션은 이미 Enka 실측 스탯에 포함되어 있습니다.
+  // 따라서 기존 장착 롤을 다시 더하지 않고, 계획 옵션 수에서 장착 롤 수를 뺀 나머지만 배분합니다.
+  if(m.alloc==="quick")quickAlloc(m);
   else if(m.alloc==="best")bestAlloc(m);
   else if(m.alloc==="rec")recAlloc(m);
   m.auto=true;return true;
@@ -1135,7 +1205,7 @@ $("#ptabs").addEventListener("click",e=>{const b=e.target.closest("[data-pt]");i
 $("#avatars").addEventListener("click",e=>{const b=e.target.closest("[data-av]");if(!b)return;S.act=+b.dataset.av;save();renderParty();if(!S.party[S.act].ckey&&!S.party[S.act].name)openPicker()});
 
 const mainLV=k=>MAINL[k]+" "+MAINV[k]+(k==="em"?"":"%");
-const used=m=>Object.values(m.rolls).reduce((a,b)=>a+b,0);
+const used=m=>rollSum(m.rolls)+equippedRollCount(m);
 function opt(arr,val){return arr.map(([v,t])=>`<option value="${esc(v)}"${String(val)===String(v)?" selected":""}>${esc(t)}</option>`).join("")}
 function pickBtn(kind,name,list){
   const x=name&&list.find(y=>y.name===name);
@@ -1173,20 +1243,46 @@ function renderEquip(){
    </div>
    <div class="mute" style="margin:12px 0 6px">버프·세트 효과 보정 (패널에 그대로 더해집니다)</div>
    <div class="rollg" style="grid-template-columns:repeat(3,1fr)">${bonus.map(([k,t])=>`<div><label>${t}</label><input data-cp="bonus.${k}" type="number" value="${m.bonus[k]}"></div>`).join("")}</div>
-   <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px;flex-wrap:wrap;gap:6px"><span class="mute">부옵션 투자 · ★=효과 있는 항목 · 부옵션 1회 강화 평균: 치확 3.3 · 치피 6.6 · 공격력% 5 · HP% 5 · 방어% 6.2 · 원마 20 · 충전 5.5 · 깡공격력 16.5 · 깡HP 254 · 깡방어력 19.7</span><span><span class="badge ${m.alloc==="manual"?"man":""}">${{quick:"현재: 빠른 할당",best:"현재: 최적 분배",rec:"현재: 권장 스펙 우선",manual:"현재: 직접 할당"}[m.alloc]||"현재: 빠른 할당"}</span> <button class="g" data-act="quick">빠른 할당</button><span class="tip" tabindex="0" data-tip="빠른 할당&#10;• 치명타 확률은 90%, 치명타 피해는 180%를 목표로 먼저 맞춥니다.&#10;• 남는 강화는 효과 있는 항목(★)에 고르게 나눕니다.&#10;• 계산이 빠르고 결과가 무난합니다.">?</span> <button class="g" data-act="rec">권장 스펙 우선</button><span class="tip" tabindex="0" data-tip="권장 스펙 우선&#10;• 권장 스펙표(7.2)에 못 미치는 항목부터 딜 증가가 큰 순서로 채웁니다.&#10;• 권장 스펙을 모두 달성하면 남는 강화는 최적 분배처럼 딜이 가장 늘어나는 곳에 놓습니다.&#10;• 권장 스펙표에 없는 캐릭터는 최적 분배와 같게 동작합니다.">?</span> <button class="g" data-act="best">최적 분배</button><span class="tip" tabindex="0" data-tip="최적 분배&#10;• 강화를 한 번씩 놓아 보며, 그때마다 파티 총 피해가 가장 많이 늘어나는 항목에 놓습니다.&#10;• 이걸 계획한 횟수만큼 반복합니다.&#10;• 계산상 가장 높은 딜이 나오는 분배입니다.&#10;• 반응 배율과 스킬 구성까지 반영하므로, 보통 최적 분배가 빠른 할당보다 딜이 같거나 조금 더 높습니다.">?</span></span></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px;flex-wrap:wrap;gap:6px"><span class="mute">부옵션 투자 · ★=효과 있는 항목 · 부옵션 1회 강화 평균: 치확 3.3 · 치피 6.6 · 공격력% 5 · HP% 5 · 방어% 6.2 · 원마 20 · 충전 5.5 · 깡공격력 16.5 · 깡HP 254 · 깡방어력 19.7</span><span><span class="badge ${m.alloc==="manual"?"man":""}">${{quick:"현재: 빠른 할당",best:"현재: 최적 분배",rec:"현재: 권장 스펙 우선",manual:"현재: 직접 할당"}[m.alloc]||"현재: 빠른 할당"}</span> <button class="g" data-act="quick">빠른 할당</button><span class="tip" tabindex="0" data-tip="빠른 할당&#10;• 현재 착용 성유물의 옵션과 Enka 실측 스탯을 먼저 반영하고, 남은 계획 옵션만 배분합니다. 치확은 권장 목표를 넘겨 배정하지 않습니다.&#10;• 남는 강화는 효과 있는 항목(★)에 고르게 나눕니다.&#10;• 계산이 빠르고 결과가 무난합니다.">?</span> <button class="g" data-act="rec">권장 스펙 우선</button><span class="tip" tabindex="0" data-tip="권장 스펙 우선&#10;• 현재 착용 성유물 옵션은 고정하고, 권장 스펙표(7.2)에 못 미치는 항목부터 남은 옵션으로 채웁니다.&#10;• 권장 스펙을 모두 달성하면 남는 강화는 최적 분배처럼 딜이 가장 늘어나는 곳에 놓습니다.&#10;• 권장 스펙표에 없는 캐릭터는 최적 분배와 같게 동작합니다.">?</span> <button class="g" data-act="best">최적 분배</button><span class="tip" tabindex="0" data-tip="최적 분배&#10;• 현재 착용 성유물 옵션은 고정하고, 남은 계획 옵션을 한 번씩 시험해 파티 총 피해가 가장 많이 늘어나는 항목에 놓습니다.&#10;• 이걸 계획한 횟수만큼 반복합니다.&#10;• 계산상 가장 높은 딜이 나오는 분배입니다.&#10;• 반응 배율과 스킬 구성까지 반영하므로, 보통 최적 분배가 빠른 할당보다 딜이 같거나 조금 더 높습니다.">?</span></span></div>
    <div class="rollg">${[["cr","🎯","치명타 확률"],["cd","💥","치명타 피해"],["atkp","⚔️","공격력%"],["hpp","💧","HP%"],["defp","🛡️","방어력%"],["em","🔮","원소마스터리"],["er","🔄","충전 효율"],["atk","🗡️","깡공격력"],["hp","❤️","깡HP"],["def","🔰","깡방어력"]].map(([k,ic,t])=>`<div><label>${ic} ${t}${eks.includes(k)?" ★":""}</label><div class="stp"><button data-roll="${k}" data-d="-1">−</button><input data-r="${k}" type="number" value="${m.rolls[k]||0}"><button data-roll="${k}" data-d="1">+</button></div></div>`).join("")}</div>
-   <div class="mute" style="margin-top:10px;font-size:12px">성유물 5개 기준 1개당 평균: ${[["cr","치확"],["cd","치피"],["atkp","공%"],["hpp","HP%"],["defp","방%"],["em","원마"],["er","충전"],["atk","깡공"],["hp","깡HP"],["def","깡방"]].filter(([k])=>m.rolls[k]>0).map(([k,t])=>`<b>${t} ${+(m.rolls[k]/5).toFixed(1)}회</b>`).join(" · ")||"배분 없음"} <span class="tip" tabindex="0" data-tip="위 옵션 개수를 성유물 5개로 나눈 평균입니다. 예: 치피 10옵션이면 성유물 1개당 평균 2번씩 치명타 피해 옵션이 붙어야 합니다.">?</span></div>
+   <div class="mute" style="margin-top:10px;font-size:12px">${m.enkaStats?"추가 투자 시뮬레이션 · 현재 착용 부옵션은 위 착용 성유물 분석에 별도 표시":"성유물 5개 기준 1개당 평균:"} ${[["cr","치확"],["cd","치피"],["atkp","공%"],["hpp","HP%"],["defp","방%"],["em","원마"],["er","충전"],["atk","깡공"],["hp","깡HP"],["def","깡방"]].filter(([k])=>m.rolls[k]>0).map(([k,t])=>`<b>${t} ${+(m.rolls[k]/5).toFixed(1)}회</b>`).join(" · ")||"배분 없음"} <span class="tip" tabindex="0" data-tip="위 옵션 개수를 성유물 5개로 나눈 평균입니다. 예: 치피 10옵션이면 성유물 1개당 평균 2번씩 치명타 피해 옵션이 붙어야 합니다.">?</span></div>
    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><span class="mute">계획 옵션 수 <b style="color:var(--ok);font-size:18px">${m.plan}</b> <span class="tip" tabindex="0" data-tip="성유물 5개에 붙는 유효 부옵션(기본 부옵션 + 강화로 붙은 옵션)의 총 개수 가정치입니다.&#10;준종결 기준: 기본 부옵션 3개 이상이 유효하고, 강화로 유효 옵션이 3번 이상 붙은 성유물 = 성유물 1개당 6옵션 → 6 × 5개 = 30옵션.&#10;(20~25: 보통 / 30~35: 준종결) 아래 '현재 사용'은 이 개수 중 이미 항목에 배분한 수입니다."">?</span></span><span class="pill" style="margin:0">현재 사용 <b>${used(m)}</b> / ${m.plan}</span></div>
    ${(()=>{const q=getVU(m);return`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px"><span class="mute">성유물 1개당 유효 부옵션</span><select data-vp="vl" style="width:auto">${[1,2,3,4].map(n=>`<option value="${n}"${n===q.V?" selected":""}>${n}줄</option>`).join("")}</select><span class="mute">+ 강화로 유효 옵션</span><select data-vp="vu" style="width:auto">${[0,1,2,3,4,5].map(n=>`<option value="${n}"${n===q.u?" selected":""}>${n}회</option>`).join("")}</select><b>= ${q.V+q.u}옵션 × 5개 = ${5*(q.V+q.u)}</b></div>`})()}
-   ${splitHTML(m)}
-   ${m.arts&&m.arts.length?`<div style="margin-top:10px"><button class="g" data-act="applyarts" type="button">보유 성유물 적용</button> <span class="mute" style="font-size:12px">불러온 성유물의 주옵션·세트·부옵션 횟수를 위 설정에 반영합니다.</span></div>`:""}
+   ${m.arts&&m.arts.length?`<div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--line)">${judgeHTML(m,S.act)}</div><div style="margin-top:8px"><button class="g" data-act="applyarts" type="button">현재 착용 성유물 기준 갱신</button> <span class="mute" style="font-size:12px">현재 착용 중인 5개 성유물의 주옵션·세트·부옵션을 다시 읽습니다.</span></div>`:splitHTML(m)}
    <label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" data-eff="er" style="width:auto" ${m.effExtra.includes("er")?"checked":""}> 충전 효율도 효과 있는 항목에 포함</label>${fxHTML(m)}${presetHTML()}`;
 }
 const PANELK=["hp","atk","baseAtk","def","em","cr","cd","dmgb","er","rb"];
+function enkaIdForMember(m){
+  const nm=BNORM(m&&(m.name||m.ckey)||"").toLowerCase();
+  if(nm==="플린스"||nm==="flins")return "10000125";
+  if(m&&m.enkaId!=null)return String(m.enkaId);
+  const c=(DBX.chars||[]).find(x=>x&&x.id!=null&&BNORM(x.name)===BNORM(m&&(m.ckey||m.name)||""));
+  return c&&c.id!=null?String(c.id):null;
+}
+function refreshLiveEnkaForParty(m){
+  if(!m||!ENKA||!Array.isArray(ENKA.avatarInfoList))return;
+  const forcedId=enkaIdForMember(m);
+  let a=forcedId!=null?ENKA.avatarInfoList.find(x=>String(x.avatarId)===String(forcedId)):null;
+  if(!a&&m.name){
+    a=ENKA.avatarInfoList.find(x=>{
+      const inf=DB.chars[String(x.avatarId)]||{};
+      const nm=characterNameOf(x.avatarId,inf)||("캐릭터 "+x.avatarId);
+      return BNORM(nm)===BNORM(m.name)||BNORM(nm)===BNORM(m.ckey);
+    });
+  }
+  if(!a)return;
+  const c=avatarView(a);m.enkaId=c.id;m.enkaStats={...c.enkaStats};
+  ["hp","atk","def","em","cr","cd","er","dmgb"].forEach(k=>{m[k]=+c.enkaStats[k]||0});
+  ["baseAtk","baseHp","baseDef"].forEach(k=>{m[k]=+c.enkaStats[k]||0});
+  if(c.artl&&c.artl.length){
+    const changed=JSON.stringify(m.arts||[])!==JSON.stringify(c.artl);
+    if(changed||!m.arApplied||!m.equippedRolls){m.arts=c.artl;applyArts(m)}
+  }
+}
 function renderPanel(){
-  const m=S.party[S.act],e=eff(m);
-  const IC={lrb:"⭐",lbd:"🌙",hp:"💧",atk:"⚔️",baseAtk:"🗡️",def:"🛡️",em:"🔮",cr:"🎯",cd:"💥",dmgb:"🔥",er:"🔄",rb:"✨"};
-  const BASE={lrb:0,lbd:0,hp:m.baseHp,atk:m.baseAtk,def:m.baseDef,em:0,cr:5,cd:50,dmgb:0,er:100,rb:0};
+  const m=S.party[S.act];refreshLiveEnkaForParty(m);const e=eff(m);
+  const IC={lsc:"⚡",csc:"⚡",lrb:"⭐",lbd:"🌙",hp:"💧",atk:"⚔️",baseAtk:"🗡️",def:"🛡️",em:"🔮",cr:"🎯",cd:"💥",dmgb:"🔥",er:"🔄",rb:"✨"};
+  const BASE={lsc:0,csc:0,lrb:0,lbd:0,hp:m.baseHp,atk:m.baseAtk,def:m.baseDef,em:0,cr:5,cd:50,dmgb:0,er:100,rb:0};
   const nf=(v,u)=>u==="%"?(+v.toFixed(1)).toString():Math.round(v).toLocaleString("ko-KR");
   const bdl=(k,u)=>{
     if(k==="baseAtk")return m.charAtk?`캐릭터 ${nf(m.charAtk,"")} + 무기 ${nf(m.wpnAtk||0,"")}`:"";
@@ -1198,13 +1294,14 @@ function renderPanel(){
     const a=m[k]-b,sb=e[k]-m[k];
     if(Math.abs(a)<0.005&&Math.abs(sb)<0.005)return`기본 ${nf(b,u)}`;
     return`기본 ${nf(b,u)} <b style="color:var(--acc)">+ ${nf(a,u)}</b>${Math.abs(sb)>=0.005?` <b style="color:var(--ok,#2a9d6f)">+ 부옵션 ${nf(sb,u)}</b> = ${nf(e[k],u)}${u}`:""}`};
-  const f=(k,t,u)=>`<div class="st"><span>${IC[k]||""} ${t}${bdl(k,u)?`<div class="bd">${bdl(k,u)}</div>`:""}</span><span><input data-k="${k}" type="number" step="any" value="${+(+m[k]).toFixed(2)}">${u}</span></div>`;
-  $("#panel").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>캐릭터 패널</b><span class="badge ${m.auto?"":"man"}" id="autobadge">${m.auto?"자동 계산":"사용자 지정"}</span></div>
+  const f=(k,t,u)=>{const v=m.enkaStats&&["hp","atk","def","em","cr","cd","er","dmgb"].includes(k)?m.enkaStats[k]:m[k];return`<div class="st"><span>${IC[k]||""} ${t}${bdl(k,u)?`<div class="bd">${bdl(k,u)}</div>`:""}</span><span><input data-k="${k}" type="number" step="any" value="${+(+v).toFixed(2)}">${u}</span></div>`};
+  $("#panel").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>캐릭터 패널</b><span class="badge ${m.auto?"":"man"}" id="autobadge">${m.enkaStats?"Enka 실측":m.auto?"자동 계산":"사용자 지정"}</span></div>
    <div class="ch" style="margin-top:10px">${iconHTML(m,"avi")}
      <input data-k="name" value="${esc(m.name)}" placeholder="캐릭터 이름" style="font-size:18px;font-weight:700;border:0;background:transparent"></div>
    <div class="pills"><span><b>${lvLabel(m.lv,m.asc)}</b></span><span>C<b>${m.cons}</b></span><span>일반 <b>${m.tl[0]}</b></span><span>스킬 <b>${m.tl[1]}${tlBonus(m,TAL[m.ckey])[1]?"+"+tlBonus(m,TAL[m.ckey])[1]:""}</b></span><span>폭발 <b>${m.tl[2]}${tlBonus(m,TAL[m.ckey])[2]?"+"+tlBonus(m,TAL[m.ckey])[2]:""}</b></span></div>
-   ${f("hp","HP","")}${f("atk","공격력","")}${f("baseAtk","기본 공격력(캐릭터+무기)","")}${f("def","방어력","")}${f("em","원소마스터리","")}${f("cr","치명타 확률","%")}${f("cd","치명타 피해","%")}${f("dmgb","원소 피해 증가","%")}${f("er","원소 충전 효율","%")}${f("rb","반응 보너스","%")}${f("lbd","달·별 기본 피해 보너스(곱연산)","%")}${f("lrb","달·별 반응 피해 증가(원마와 합산)","%")}
-   <div class="mute" id="effnote" style="margin-top:8px">부옵션 투자 반영 후 → 공격력 ${fmt(e.atk)} · 치확 ${e.cr.toFixed(1)}% · 치피 ${e.cd.toFixed(1)}% · 원마 ${fmt(e.em)}</div><div id="benchbox"></div>
+   ${m.enkaStats?`<div class="mute" style="font-size:11px;margin:4px 0">Enka 실측 연결 · avatarId ${esc(String(m.enkaId||"미확인"))} · fightPropMap[2001] 공격력 ${fmt(m.enkaStats.atk)} · [28] 원마 ${fmt(m.enkaStats.em)}. 이 값은 가져온 JSON의 원본 값입니다.</div>`:"Enka 실측 미연결 · 현재 패널은 환산기 자체 계산값입니다. UID JSON의 캐릭터 ID 매칭을 확인하세요."}
+   ${f("hp","HP","")}${f("atk","공격력","")}${f("baseAtk","기본 공격력(캐릭터+무기)","")}${f("def","방어력","")}${f("em","원소마스터리","")}${f("cr","치명타 확률","%")}${f("cd","치명타 피해","%")}${f("dmgb","원소 피해 증가","%")}${f("er","원소 충전 효율","%")}${f("rb","반응 보너스","%")}${f("lbd","달·별 기본 피해 보너스(곱연산)","%")}${f("lrb","달·별 반응 피해 증가(원마와 합산)","%")}${f("lsc","별 초전도 피해 증가(곱연산)","%")}${f("csc","초전도 반응 피해 증가(곱연산)","%")}
+   <div class="mute" id="effnote" style="margin-top:8px">${m.enkaStats?`현재 Enka 실측 → 공격력 ${fmt(m.enkaStats.atk)} · 치확 ${(+m.enkaStats.cr).toFixed(1)}% · 치피 ${(+m.enkaStats.cd).toFixed(1)}% · 원마 ${fmt(m.enkaStats.em)}<br>남은 옵션 배분 후 예상 → 공격력 ${fmt(e.atk)} · 치확 ${e.cr.toFixed(1)}% · 치피 ${e.cd.toFixed(1)}% · 원마 ${fmt(e.em)}`:`부옵션 투자 반영 후 → 공격력 ${fmt(e.atk)} · 치확 ${e.cr.toFixed(1)}% · 치피 ${e.cd.toFixed(1)}% · 원마 ${fmt(e.em)}`}</div><div id="benchbox"></div>
    ${m._msg?`<div class="mute" style="color:var(--bad)">${esc(m._msg)}</div>`:""}
    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="g" data-act="pick">캐릭터 선택</button><button class="g" data-act="auto">자동 계산으로</button><button class="g" id="toChars">UID로 불러오기</button><button class="g" data-act="clear">이 슬롯 비우기</button></div>`;
   $("#toChars").onclick=()=>$('[data-t=chars]').click();
@@ -1416,21 +1513,28 @@ function characterNameOf(id,info){
   const fromGameDB=(DBX.chars||[]).find(c=>c.id!=null&&String(c.id)===String(id));
   return fromGameDB&&fromGameDB.name?fromGameDB.name:null;
 }
+function fightValue(fp,id,fallback=0){
+  const raw=fp[String(id)]??fp[id]??fallback;
+  if(raw&&typeof raw==="object")return +(raw.value??raw.val??raw.final??fallback)||0;
+  return +raw||0;
+}
 function avatarView(a){
   const info=DB.chars[String(a.avatarId)]||{};
   const fp=a.fightPropMap||{};
   const el=info.Element||"";
-  const eb=fp[ELEM_PROP[el]]||0, pb=fp[30]||0;
+  const eb=fightValue(fp,ELEM_PROP[el]), pb=fightValue(fp,30);
   const weapon=(a.equipList||[]).find(x=>x.flat&&x.flat.itemType==="ITEM_WEAPON");
   const arts=(a.equipList||[]).filter(x=>x.flat&&x.flat.itemType==="ITEM_RELIQUARY").length;
   return{
     id:a.avatarId,name:characterNameOf(a.avatarId,info)||("캐릭터 "+a.avatarId),el,
     icon:info.SideIconName?`https://enka.network/ui/${info.SideIconName}.png`:"",
     lv:+(a.propMap&&a.propMap["4001"]&&a.propMap["4001"].val)||90,
-    cons:(a.talentIdList||[]).length,baseAtk:fp[4]||0,baseHp:fp[1]||0,baseDef:fp[7]||0,asc:+((a.propMap&&a.propMap["1002"]&&a.propMap["1002"].val)||0),wlv:weapon?+weapon.weapon.level:90,wasc:weapon?+(weapon.weapon.promoteLevel||0):6,er:(fp[23]||1)*100,tl:Object.values(a.skillLevelMap||{}).slice(0,3),wname:weapon?(nameOf(weapon.flat.nameTextMapHash)||""):"",wref:weapon?((Object.values(weapon.weapon.affixMap||{})[0]??0)+1):1,
+    cons:(a.talentIdList||[]).length,baseAtk:fightValue(fp,4),baseHp:fightValue(fp,1),baseDef:fightValue(fp,7),asc:+((a.propMap&&a.propMap["1002"]&&a.propMap["1002"].val)||0),wlv:weapon?+weapon.weapon.level:90,wasc:weapon?+(weapon.weapon.promoteLevel||0):6,er:(fightValue(fp,23,1)||1)*100,tl:Object.values(a.skillLevelMap||{}).slice(0,3),wname:weapon?(nameOf(weapon.flat.nameTextMapHash)||""):"",wref:weapon?((Object.values(weapon.weapon.affixMap||{})[0]??0)+1):1,
     weapon:weapon?`${nameOf(weapon.flat.nameTextMapHash)||"무기"} Lv.${weapon.weapon.level}`:"-",arts,artl:parseArts(a),
-    hp:fp[2000]||0,atk:fp[2001]||0,def:fp[2002]||0,em:fp[28]||0,
-    cr:(fp[20]||0)*100,cd:(fp[22]||0)*100,dmgb:Math.max(eb,pb)*100,
+    hp:fightValue(fp,2000),atk:fightValue(fp,2001),def:fightValue(fp,2002),em:fightValue(fp,28),
+    cr:fightValue(fp,20)*100,cd:fightValue(fp,22)*100,dmgb:Math.max(eb,pb)*100,
+    // Enka fightPropMap의 최종 전투 스탯을 보존합니다. 패시브/세트/무기 효과가 반영된 값입니다.
+    enkaStats:{hp:fightValue(fp,2000),atk:fightValue(fp,2001),def:fightValue(fp,2002),em:fightValue(fp,28),cr:fightValue(fp,20)*100,cd:fightValue(fp,22)*100,er:(fightValue(fp,23,1)||1)*100,dmgb:Math.max(eb,pb)*100,baseAtk:fightValue(fp,4),baseHp:fightValue(fp,1),baseDef:fightValue(fp,7)}
   };
 }
 /* 파티 슬롯 배치 현황 확인 헬퍼 */
@@ -1513,7 +1617,7 @@ $("#charlist").addEventListener("click",e=>{
   const targetPi=S._putParty!=null?S._putParty:S.pi;
   if(S.pi!==targetPi)switchParty(targetPi);
   const c=window._L[+sb.dataset.put],i=+sb.dataset.slot,old=S.party[i];
-  S.party[i]={...blank(),cons:c.cons,baseAtk:c.baseAtk,baseHp:c.baseHp,baseDef:c.baseDef,asc:c.asc,wlv:c.wlv,wasc:c.wasc,er:+c.er.toFixed(1),tl:c.tl.length===3?c.tl:[10,10,10],wname:c.wname,wref:c.wref,name:c.name,ckey:c.name,enkaId:c.id,lv:c.lv,hp:c.hp,atk:c.atk,def:c.def,em:c.em,cr:+c.cr.toFixed(1),cd:+c.cd.toFixed(1),dmgb:+c.dmgb.toFixed(1),
+  S.party[i]={...blank(),cons:c.cons,baseAtk:c.baseAtk,baseHp:c.baseHp,baseDef:c.baseDef,asc:c.asc,wlv:c.wlv,wasc:c.wasc,er:+c.er.toFixed(1),tl:c.tl.length===3?c.tl:[10,10,10],wname:c.wname,wref:c.wref,name:c.name,ckey:c.name,enkaId:c.id,lv:c.lv,hp:c.hp,atk:c.atk,def:c.def,em:c.em,cr:+c.cr.toFixed(1),cd:+c.cd.toFixed(1),dmgb:+c.dmgb.toFixed(1),enkaStats:c.enkaStats?{...c.enkaStats}:null,
     hits:old.name===c.name?old.hits:[]};
   S.party[i].arts=c.artl;
   // 캐릭터 카드에서 슬롯에 직접 배치하는 경로도 보유 성유물 옵션을 환산 설정에 즉시 반영
@@ -1533,7 +1637,7 @@ function findEnkaCharacterByName(name){
   const a=(ENKA.avatarInfoList||[]).find(x=>{
     const info=DB.chars[String(x.avatarId)]||{};
     const n=characterNameOf(x.avatarId,info)||("캐릭터 "+x.avatarId);
-    return n===name;
+    return BNORM(n)===BNORM(name);
   });
   return a?avatarView(a):null;
 }
@@ -1544,12 +1648,23 @@ function syncEnkaArtsToParty(){
     (list||[]).forEach(m=>{
       if(!m||!m.name)return;
       // 슬롯에 저장된 Enka avatarId를 우선 사용하고, 구버전 저장값은 이름으로 보완 매칭
-      const c=findEnkaCharacterById(m.enkaId)||findEnkaCharacterByName(m.name)||findEnkaCharacterByName(m.ckey);
-      if(c&&c.artl&&c.artl.length){
+      const forcedId=enkaIdForMember(m);
+      let c=findEnkaCharacterById(forcedId||m.enkaId);
+      const byName=findEnkaCharacterByName(m.name)||findEnkaCharacterByName(m.ckey);
+      if(byName&&c&&BNORM(byName.name)!==BNORM(c.name))c=byName;
+      if(!c)c=byName;
+      if(c){
+        // 스탯 동기화는 성유물 파싱 성공 여부와 독립적으로 수행합니다.
+        // fightPropMap의 2001(최종 공격력), 28(원소 마스터리)를 기준값으로 보존합니다.
         m.enkaId=c.id;
-        m.arts=c.artl;
-        // JSON을 붙여넣었을 때 보유 성유물의 세트·주옵·부옵션을 설정값에도 반영
-        applyArts(m);
+        if(c.artl&&c.artl.length){m.arts=c.artl;applyArts(m);}
+        m.enkaStats=c.enkaStats?{...c.enkaStats}:null;
+        if(m.enkaStats){
+          ["hp","atk","def","em","cr","cd","er","dmgb"].forEach(k=>{if(Number.isFinite(+m.enkaStats[k]))m[k]=+m.enkaStats[k]});
+          if(Number.isFinite(+m.enkaStats.baseAtk))m.baseAtk=+m.enkaStats.baseAtk;
+          if(Number.isFinite(+m.enkaStats.baseHp))m.baseHp=+m.enkaStats.baseHp;
+          if(Number.isFinite(+m.enkaStats.baseDef))m.baseDef=+m.enkaStats.baseDef;
+        }
         changed=true;
       }
     });
